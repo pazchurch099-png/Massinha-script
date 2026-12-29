@@ -74,16 +74,13 @@ end
 
 local function restoreAll()
     for obj, properties in pairs(original) do
-        if obj and obj.Parent then
+        if obj then
             for property, value in pairs(properties) do
                 pcall(function() obj[property] = value end)
             end
         end
     end
     original = {}
-    for _, player in ipairs(Players:GetPlayers()) do
-        if player ~= localPlayer then simplifyCharacter(player.Character) end
-    end
 end
 
 local function applyMode(newMode)
